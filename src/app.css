@@ -1,0 +1,103 @@
+.mobile-nav-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.hero .carousel-inner {
+  height: 100%;
+}
+
+.hero .carousel {
+  height: 100vh;
+}
+
+.hero .carousel-item {
+  height: 100%;
+}
+
+.hero .carousel-indicators li {
+  cursor: pointer;
+}
+
+.hero .carousel-control-prev,
+.hero .carousel-control-next {
+  z-index: 4;
+  border: 0;
+  background: transparent;
+}
+
+.hero-carousel-pause {
+  position: absolute;
+  right: 24px;
+  bottom: 76px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: #fff;
+  background: rgba(3, 5, 13, 0.65);
+  font: inherit;
+  font-size: 13px;
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.video-modal__content {
+  position: relative;
+  width: min(900px, 100%);
+  aspect-ratio: 16 / 9;
+}
+
+.video-modal__content iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-modal__close {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 30px;
+}
+
+.form-feedback {
+  margin: 12px 0 0;
+}
+
+.form-feedback--error {
+  color: #ff8a8a;
+}
+
+.form-feedback--success {
+  color: #7ce9bb;
+}
+
+.php-email-form button:disabled,
+.newsletter-form input[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 575px) {
+  .hero-carousel-pause {
+    right: 12px;
+    bottom: 64px;
+  }
+}
