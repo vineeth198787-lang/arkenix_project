@@ -11,9 +11,11 @@ const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(currentDirectory, "..");
 const buildDirectory = path.join(projectDirectory, "dist");
 const port = Number(process.env.PORT || (process.env.NODE_ENV === "development" ? 3001 : 3000));
+const host = process.env.HOST || "0.0.0.0";
+const trustProxy = process.env.TRUST_PROXY || "loopback";
 
 app.disable("x-powered-by");
-app.set("trust proxy", "loopback");
+app.set("trust proxy", trustProxy === "1" ? 1 : trustProxy);
 app.use(express.json({ limit: "10kb" }));
 
 const formLimiter = rateLimit({
@@ -135,7 +137,7 @@ if (existsSync(path.join(buildDirectory, "index.html"))) {
 export { app };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  app.listen(port, "127.0.0.1", () => {
-    console.log(`Arkenix server listening on port ${port}`);
+  app.listen(port, host, () => {
+    console.log(`Arkenix server listening on ${host}:${port}`);
   });
 }
